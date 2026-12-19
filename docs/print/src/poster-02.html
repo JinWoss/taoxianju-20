@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>陶仙居 · 门面工坊 02｜一碗面，三样搭子｜A2 海报（含 3mm 出血）</title>
+<!--
+  陶仙居 · 门面工坊 02｜街坊吃法 A2 海报
+  成品：420 × 594 mm（A2 竖版）；含出血：426 × 600 mm（四边各 3 mm）
+  可直接改这份 HTML 里的文字/颜色/图片；渲染命令见 docs/print/src/README.md
+  素材：docs/assets/dishes/*.jpg 由 #17 的 AI 生成菜品九宫格裁切（AI生成示意，非门店实拍）
+  字体：系统自带 SimSun / Microsoft YaHei / STKaiti / Georgia；PDF 中内嵌子集
+-->
+<style>
+  :root{
+    --deep:#103F37; --jade:#17634E; --red:#B53820; --gold:#FFD378; --gold2:#DBA646;
+    --paper:#FFFDF7; --rice:#F4F0E3; --ink:#132E28; --sub:#586C64; --line:#D9D4C2;
+    --serif:"SimSun","Songti SC","STSong",serif;
+    --sans:"Microsoft YaHei","Microsoft YaHei UI","PingFang SC",sans-serif;
+    --kai:"STKaiti","KaiTi","STSong",serif;
+    --num:"Georgia","Times New Roman",serif;
+    --mark:#103F37;
+  }
+  @page { size: 426mm 600mm; margin: 0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:426mm; height:600mm; background:var(--rice); }
+  body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet{ position:relative; width:426mm; height:600mm; overflow:hidden; background:var(--rice); color:var(--ink); font-family:var(--sans); }
+
+  .bg{ position:absolute; inset:0; z-index:0; background:
+      radial-gradient(100% 70% at 78% 8%, #FBF7EB 0%, rgba(251,247,235,0) 55%),
+      radial-gradient(90% 60% at 12% 96%, #EEE7D3 0%, rgba(238,231,211,0) 55%),
+      var(--rice); }
+  .wm{ position:absolute; right:-34mm; top:150mm; z-index:0; font-family:var(--serif); font-weight:900; font-size:245mm; line-height:1; color:rgba(16,63,55,.038); }
+  .dots{ position:absolute; left:0; top:0; width:200mm; height:190mm; z-index:0; opacity:.5;
+      background-image:radial-gradient(circle, rgba(16,63,55,.25) .38mm, transparent .56mm); background-size:6.4mm 6.4mm;
+      -webkit-mask-image:linear-gradient(145deg,#000 0%,transparent 68%); mask-image:linear-gradient(145deg,#000 0%,transparent 68%); }
+  .grain{ position:absolute; inset:0; z-index:20; background:url("../../assets/textures/grain.png") repeat; background-size:62mm 62mm; opacity:.5; mix-blend-mode:multiply; pointer-events:none; }
+
+  .frame{ position:absolute; inset:11mm; border:.45mm solid var(--deep); z-index:3; pointer-events:none; }
+  .frame::after{ content:""; position:absolute; inset:2.2mm; border:.22mm solid rgba(16,63,55,.34); }
+  .corner{ position:absolute; width:7mm; height:7mm; z-index:4; border-color:var(--red); border-style:solid; border-width:0; }
+  .corner.tl{ left:11mm; top:11mm; border-left-width:1.1mm; border-top-width:1.1mm; }
+  .corner.tr{ right:11mm; top:11mm; border-right-width:1.1mm; border-top-width:1.1mm; }
+  .corner.bl{ left:11mm; bottom:11mm; border-left-width:1.1mm; border-bottom-width:1.1mm; }
+  .corner.br{ right:11mm; bottom:11mm; border-right-width:1.1mm; border-bottom-width:1.1mm; }
+
+  /* masthead */
+  .top{ position:absolute; left:25mm; right:25mm; top:22mm; display:flex; align-items:center; justify-content:space-between; z-index:12; }
+  .brand{ display:flex; align-items:center; gap:3.4mm; }
+  .brand svg{ width:10.5mm; height:10.5mm; color:var(--deep); }
+  .brand b{ font-family:var(--serif); font-weight:900; font-size:12.4mm; letter-spacing:1.2mm; line-height:1; color:var(--deep); }
+  .brand .vr{ width:.3mm; height:7.4mm; background:rgba(16,63,55,.4); margin:0 1.2mm; }
+  .brand small{ font-size:4.3mm; color:var(--sub); letter-spacing:.42mm; }
+  .toprt{ display:flex; align-items:center; gap:4mm; font-size:4.3mm; color:var(--sub); letter-spacing:.6mm; }
+  .toprt .papername{ color:var(--red); font-weight:700; letter-spacing:.9mm; }
+  .toprt .bar{ width:.3mm; height:5mm; background:rgba(16,63,55,.35); }
+  .rule{ position:absolute; left:25mm; right:25mm; top:41.5mm; height:.5mm; background:var(--deep); z-index:10; }
+  .rule::after{ content:""; position:absolute; left:0; right:0; top:1.4mm; height:.26mm; background:var(--gold2); }
+
+  /* headline */
+  .kick{ position:absolute; left:26mm; top:49mm; z-index:10; display:flex; align-items:center; gap:2.6mm; font-size:4.8mm; font-weight:700; letter-spacing:1.25mm; color:var(--red); }
+  .kick::before{ content:""; width:4.2mm; height:4.2mm; background:var(--red); }
+  .kick em{ font-style:normal; font-family:var(--kai); font-size:5.6mm; letter-spacing:.5mm; color:var(--sub); font-weight:400; margin-left:1.5mm; }
+  .hl{ position:absolute; left:24mm; top:58mm; z-index:10; font-family:var(--serif); font-weight:900; font-size:44mm; line-height:1.11; letter-spacing:1.2mm; color:var(--deep); white-space:nowrap; }
+  .hl .l2{ display:block; margin-top:1.5mm; }
+  .hl .lite{ position:relative; display:inline-block; padding:0 2mm; margin-left:-2mm; }
+  .hl .lite::before{ content:""; position:absolute; left:0; right:0; bottom:4.4mm; height:17mm; background:var(--gold); z-index:-1; transform:skewX(-9deg) rotate(-.6deg); opacity:.92; }
+  .hl .stop{ color:var(--red); }
+  .hl .underline{ position:absolute; left:2mm; bottom:-7mm; width:112mm; height:3.2mm; stroke:var(--red); fill:none; }
+  .star{ position:absolute; z-index:10; fill:var(--gold2); }
+  .star.a{ left:239mm; top:64mm; width:8mm; height:8mm; transform:rotate(14deg); }
+  .star.b{ left:241mm; top:152mm; width:5mm; height:5mm; fill:var(--red); }
+
+  .intro{ position:absolute; left:273mm; top:88mm; width:124mm; z-index:10; font-size:5.65mm; line-height:1.86; color:var(--ink); letter-spacing:.16mm; }
+  .intro b{ font-family:var(--serif); font-weight:900; color:var(--deep); }
+  .intro .sign{ margin-top:3.2mm; font-family:var(--kai); font-size:5.9mm; color:var(--red); letter-spacing:.4mm; }
+  .seal{ position:absolute; left:364mm; top:55mm; z-index:11; width:29mm; height:29mm; background:var(--red); color:var(--paper); border-radius:1.4mm;
+      transform:rotate(5deg); display:grid; grid-template-columns:1fr 1fr; align-items:center; justify-items:center; padding:2.6mm 1.6mm;
+      font-family:var(--serif); font-weight:900; font-size:9.4mm; line-height:1.1; box-shadow:inset 0 0 0 .7mm rgba(255,253,247,.78); }
+  .seal::after{ content:""; position:absolute; inset:1.5mm; border:.28mm solid rgba(255,253,247,.55); pointer-events:none; }
+
+  /* cards */
+  .card{ position:absolute; background:var(--paper); border:.32mm solid rgba(16,63,55,.22); box-shadow:0 3.6mm 8mm rgba(19,46,40,.16), 0 1mm 0 rgba(19,46,40,.07); z-index:8; }
+  .tape{ position:absolute; background:rgba(255,211,120,.88); box-shadow:0 .4mm 1mm rgba(16,63,55,.14); z-index:5; }
+  .tape.n1{ left:56mm; top:-4.2mm; width:42mm; height:9.2mm; transform:rotate(-2.4deg);
+      background:repeating-linear-gradient(90deg, rgba(255,211,120,.93) 0 5mm, rgba(247,198,97,.93) 5mm 10mm); }
+  .tape.sm{ width:24mm; height:6.4mm; top:-3.4mm; left:12mm; transform:rotate(-4deg); background:rgba(255,211,120,.9); }
+
+  .noodle{ left:26mm; top:182mm; width:174mm; height:266mm; padding:7mm; transform:rotate(-1.05deg); }
+  .noodle .ph{ position:relative; width:100%; height:196mm; border-radius:86mm 86mm 4mm 4mm; overflow:hidden; background:#ddd; }
+  .noodle .ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .noodle .cap{ padding-top:5mm; }
+  .noodle .cap .row{ display:flex; align-items:baseline; justify-content:space-between; }
+  .noodle h3{ font-family:var(--serif); font-weight:900; font-size:14.4mm; letter-spacing:.5mm; color:var(--deep); white-space:nowrap; }
+  .noodle .pr{ font-family:var(--num); font-weight:700; color:var(--red); font-size:24mm; line-height:.9; white-space:nowrap; }
+  .noodle .pr small{ font-family:var(--serif); font-size:6.4mm; font-weight:700; margin-left:.7mm; }
+  .noodle .desc{ margin-top:3mm; font-size:4.5mm; color:var(--sub); letter-spacing:.25mm; }
+
+  .ai-tag{ position:absolute; display:inline-flex; align-items:center; gap:1.4mm; background:rgba(255,253,247,.94); color:var(--deep);
+      font-size:3.7mm; font-weight:700; letter-spacing:.2mm; padding:1.4mm 3.2mm 1.5mm; border-radius:12mm; border:.24mm solid rgba(16,63,55,.45); z-index:3; white-space:nowrap; }
+  .ai-tag i{ font-style:normal; font-family:var(--num); font-size:3.2mm; width:4.6mm; height:4.6mm; border-radius:50%; background:var(--deep); color:var(--gold); display:inline-flex; align-items:center; justify-content:center; }
+  .noodle .ai-tag{ left:5mm; bottom:5mm; }
+  .noodle .step-tag{ position:absolute; left:5mm; top:5mm; z-index:3; background:var(--deep); color:var(--gold); font-size:4.1mm; font-weight:700; letter-spacing:.4mm; padding:1.9mm 4mm 2.1mm; border-radius:12mm; white-space:nowrap; }
+  .noodle .step-tag b{ font-family:var(--num); margin-right:1.2mm; }
+
+  .side{ left:225mm; width:176mm; height:76mm; padding:6mm; display:flex; gap:5mm; align-items:center; }
+  .side .ph{ position:relative; width:58mm; height:58mm; flex:none; border-radius:14mm; overflow:hidden; }
+  .side .ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .side .ph .ai-mini{ position:absolute; left:50%; bottom:2.2mm; transform:translateX(-50%); background:rgba(16,63,55,.88); color:var(--gold); font-size:2.7mm; font-weight:700; padding:.8mm 2mm 1mm; border-radius:8mm; white-space:nowrap; letter-spacing:.14mm; }
+  .side .txt{ flex:1; min-width:0; }
+  .side .tag{ font-size:3.4mm; color:var(--gold2); font-weight:700; letter-spacing:1.1mm; margin-bottom:1.4mm; }
+  .side .row{ display:flex; align-items:baseline; justify-content:space-between; }
+  .side h3{ font-family:var(--serif); font-weight:900; font-size:12.4mm; letter-spacing:.3mm; color:var(--deep); white-space:nowrap; }
+  .side .pr{ font-family:var(--num); font-weight:700; color:var(--red); font-size:19mm; line-height:.9; white-space:nowrap; }
+  .side .pr small{ font-family:var(--serif); font-size:5.4mm; font-weight:700; margin-left:.5mm; }
+  .side .desc{ margin-top:1.7mm; font-size:4.1mm; color:var(--sub); letter-spacing:.14mm; white-space:nowrap; }
+  .side .note{ margin-top:1.1mm; font-family:var(--kai); font-size:4.6mm; color:var(--red); letter-spacing:.2mm; white-space:nowrap; }
+  .s1{ top:184mm; transform:rotate(-1.35deg); z-index:9; }
+  .s2{ top:268mm; transform:rotate(1.3deg); z-index:8; }
+  .s3{ top:352mm; transform:rotate(-.85deg); z-index:9; }
+  .s1 .tape{ left:14mm; }
+  .s2 .tape{ left:106mm; transform:rotate(3.4deg); }
+  .s3 .tape{ left:20mm; }
+  .side-arrow{ position:absolute; left:201mm; top:308mm; z-index:7; width:21mm; height:38mm; color:var(--red); opacity:.9; }
+
+  /* how-to note */
+  .howto{ position:absolute; left:26mm; top:457mm; width:374mm; height:91mm; z-index:9; background:var(--paper); border:.36mm solid rgba(16,63,55,.3);
+      box-shadow:0 2.8mm 6mm rgba(19,46,40,.13); transform:rotate(-.55deg); padding:8mm 11mm 7mm; }
+  .howto .tape.l{ left:-6mm; top:-5mm; width:34mm; height:9mm; transform:rotate(-6deg); background:rgba(255,211,120,.9); }
+  .howto .tape.r{ right:-6mm; top:-5mm; width:34mm; height:9mm; transform:rotate(5deg); background:rgba(255,211,120,.9); }
+  .ht-head{ display:flex; align-items:baseline; gap:5mm; padding-bottom:4mm; border-bottom:.3mm dashed rgba(16,63,55,.42); }
+  .ht-head .k{ font-size:4.1mm; font-weight:700; color:var(--red); letter-spacing:1.1mm; }
+  .ht-head h2{ font-family:var(--serif); font-weight:900; font-size:10.2mm; letter-spacing:.8mm; color:var(--deep); }
+  .ht-head .m{ margin-left:auto; font-family:var(--kai); font-size:4.9mm; color:var(--sub); }
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:8mm; padding-top:5mm; }
+  .st{ display:grid; grid-template-columns:auto 1fr; column-gap:3mm; align-items:start; }
+  .st .n{ grid-row:1 / span 2; font-family:var(--num); font-weight:700; font-size:13mm; line-height:.9; color:var(--red); }
+  .st b{ font-family:var(--serif); font-weight:900; font-size:7.8mm; letter-spacing:.5mm; color:var(--deep); line-height:1.1; }
+  .st p{ margin-top:1.6mm; font-size:4.05mm; line-height:1.66; color:var(--sub); letter-spacing:.1mm; }
+
+  /* footer */
+  .foot{ position:absolute; left:26mm; right:26mm; bottom:20mm; z-index:12; display:flex; align-items:center; justify-content:space-between; gap:4mm; }
+  .foot .fl{ font-size:4.4mm; color:var(--ink); letter-spacing:.4mm; font-weight:700; white-space:nowrap; }
+  .foot .fl em{ font-style:normal; color:var(--red); margin:0 1.6mm; }
+  .foot .fl small{ font-weight:400; color:var(--sub); font-size:3.9mm; margin-left:2.2mm; }
+  .ai-big{ display:inline-flex; align-items:center; gap:2.2mm; background:var(--deep); color:var(--gold); font-size:4.5mm; font-weight:700; letter-spacing:.32mm; padding:2.3mm 5mm 2.5mm; border-radius:20mm; white-space:nowrap; }
+  .ai-big::before{ content:"AI"; font-family:var(--num); font-weight:700; font-size:4.1mm; background:var(--gold); color:var(--deep); border-radius:50%; width:6.1mm; height:6.1mm; display:inline-flex; align-items:center; justify-content:center; letter-spacing:0; }
+  .foot .fr{ font-family:var(--num); font-size:4.5mm; color:var(--sub); letter-spacing:.7mm; white-space:nowrap; }
+  .signline{ position:absolute; left:26mm; top:553mm; z-index:11; font-family:var(--kai); font-size:5mm; color:var(--sub); letter-spacing:.4mm; }
+
+  /* crop marks */
+  .mark{ position:absolute; background:var(--mark); z-index:30; }
+  .mark.h{ height:.16mm; width:2.6mm; } .mark.v{ width:.16mm; height:2.6mm; }
+  .mk-tl-h{ left:0; top:2.92mm; } .mk-tl-v{ left:2.92mm; top:0; }
+  .mk-tr-h{ right:0; top:2.92mm; } .mk-tr-v{ right:2.92mm; top:0; }
+  .mk-bl-h{ left:0; bottom:2.92mm; } .mk-bl-v{ left:2.92mm; bottom:0; }
+  .mk-br-h{ right:0; bottom:2.92mm; } .mk-br-v{ right:2.92mm; bottom:0; }
+  @media screen{ html,body{ background:#222; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="bg"></div>
+  <div class="dots"></div>
+  <div class="wm">面</div>
+
+  <div class="frame"></div>
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20c-2 12-18 12-20 0ZM9 22h6M6 9c5-3-3-3 2-7m4 7c4-3-2-4 2-7m3 7 5-4m-7 6 7-3"/></svg>
+      <b>陶仙居</b><span class="vr"></span><small>武汉 · 鱼籽炸酱面</small>
+    </div>
+    <div class="toprt"><span class="papername">街坊吃法报</span><span class="bar"></span><span>VOL. 02</span><span class="bar"></span><span>2026 · 冬</span></div>
+  </header>
+  <div class="rule"></div>
+
+  <div class="kick">过早搭子图鉴<em>街坊的吃法，不赶时间</em></div>
+  <h1 class="hl">一碗面，<span class="l2"><span class="lite">三样搭子</span><span class="stop">。</span></span></h1>
+  <svg class="star a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 7.2 4.8 11.3 12 12-7.2.7-11.3 4.8-12 12-.7-7.2-4.8-11.3-12-12C7.2 11.3 11.3 7.2 12 0Z"/></svg>
+  <svg class="star b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 7.2 4.8 11.3 12 12-7.2.7-11.3 4.8-12 12-.7-7.2-4.8-11.3-12-12C7.2 11.3 11.3 7.2 12 0Z"/></svg>
+
+  <div class="seal">街坊吃法</div>
+  <div class="intro">
+    面拌开，蛋咬开，黄瓜夹一筷，豆浆喝一口。<br>
+    <b>陶仙居的这四样</b>，凑成一顿踏实的过早。<br>
+    不赶时间的时候，就坐下来，把一碗面认真吃完。
+    <div class="sign">—— 街坊吃法，不赶时间。</div>
+  </div>
+
+  <article class="card noodle">
+    <span class="tape n1"></span>
+    <div class="ph">
+      <img src="../../assets/dishes/noodles.jpg" alt="鱼籽炸酱面 AI生成示意">
+      <span class="step-tag"><b>①</b>先拌开</span>
+      <span class="ai-tag"><i>AI</i>生成示意 · 非门店实拍</span>
+    </div>
+    <div class="cap">
+      <div class="row"><h3>鱼籽炸酱面</h3><span class="pr">18<small>元</small></span></div>
+      <div class="desc">鱼籽酱拌碱面，咸鲜颗粒香</div>
+    </div>
+  </article>
+
+  <article class="card side s1">
+    <span class="tape sm"></span>
+    <div class="ph"><img src="../../assets/dishes/egg.jpg" alt="卤蛋 AI生成示意"><span class="ai-mini">AI生成示意</span></div>
+    <div class="txt">
+      <div class="tag">搭子 01</div>
+      <div class="row"><h3>卤蛋</h3><span class="pr">2<small>元</small></span></div>
+      <div class="desc">酱香入味，一枚对切</div>
+      <div class="note">咬开，蛋黄沙沙的</div>
+    </div>
+  </article>
+  <article class="card side s2">
+    <span class="tape sm"></span>
+    <div class="ph"><img src="../../assets/dishes/cucumber.jpg" alt="拍黄瓜 AI生成示意"><span class="ai-mini">AI生成示意</span></div>
+    <div class="txt">
+      <div class="tag">搭子 02</div>
+      <div class="row"><h3>拍黄瓜</h3><span class="pr">6<small>元</small></span></div>
+      <div class="desc">蒜香醋拌，清脆爽口</div>
+      <div class="note">咔嚓一口，蒜香跟上</div>
+    </div>
+  </article>
+  <article class="card side s3">
+    <span class="tape sm"></span>
+    <div class="ph"><img src="../../assets/dishes/soy.jpg" alt="豆浆 AI生成示意"><span class="ai-mini">AI生成示意</span></div>
+    <div class="txt">
+      <div class="tag">搭子 03</div>
+      <div class="row"><h3>豆浆</h3><span class="pr">4<small>元</small></span></div>
+      <div class="desc">温热一杯，淡淡豆香</div>
+      <div class="note">温温的，慢慢喝</div>
+    </div>
+  </article>
+
+  <svg class="side-arrow" viewBox="0 0 60 110" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+    <path d="M11 106 C4 68 34 56 40 22"/><path d="M30 28 L40 20 L46 33"/>
+  </svg>
+
+  <aside class="howto">
+    <span class="tape l"></span><span class="tape r"></span>
+    <div class="ht-head">
+      <span class="k">街坊这样吃</span>
+      <h2>先拌 · 再搭 · 慢慢喝</h2>
+      <span class="m">三步，一顿踏实的过早</span>
+    </div>
+    <div class="steps">
+      <div class="st"><span class="n">01</span><b>先拌开</b><p>筷子从碗底挑起，让鱼籽酱裹匀每一根面。</p></div>
+      <div class="st"><span class="n">02</span><b>搭着吃</b><p>咬口卤蛋，夹筷黄瓜，咸香里透一点清脆。</p></div>
+      <div class="st"><span class="n">03</span><b>慢慢喝</b><p>最后抿一口温豆浆，给这顿过早收个尾。</p></div>
+    </div>
+  </aside>
+
+  <div class="signline">好好吃饭，慢慢过早。</div>
+  <footer class="foot">
+    <span class="fl">陶仙居 · 武汉鱼籽炸酱面<em>/</em>价格单位：元<small>门面工坊 02</small></span>
+    <span class="ai-big">菜品图为AI生成示意 · 非门店实拍</span>
+    <span class="fr">A2 · 420 × 594 mm</span>
+  </footer>
+
+  <div class="grain"></div>
+
+  <i class="mark h mk-tl-h"></i><i class="mark v mk-tl-v"></i>
+  <i class="mark h mk-tr-h"></i><i class="mark v mk-tr-v"></i>
+  <i class="mark h mk-bl-h"></i><i class="mark v mk-bl-v"></i>
+  <i class="mark h mk-br-h"></i><i class="mark v mk-br-v"></i>
+</div>
+</body>
+</html>

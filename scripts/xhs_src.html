@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>陶仙居 · 小红书图文卡片</title>
+<!--
+  陶仙居 · 门面工坊 04｜小红书图文卡片模板（6 篇 × 3 图）
+  用法：脚本 scripts/build_xhs.cjs 读取 docs/xhs/copy.json 替换 {{占位符}} 并渲染 PNG。
+  封面 1080×1440（3:4）。
+  AI 图片：docs/assets/dishes/*.jpg（#17 AI 生成九宫格裁切），每张含图成品均带「AI生成示意 · 非门店实拍」标识。
+-->
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:1080px; height:1440px; overflow:hidden; background:#F4F0E3; }
+  body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif; color:#132E28; }
+  .card{ position:relative; width:1080px; height:1440px; overflow:hidden; background:#F4F0E3; }
+  .bg{ position:absolute; inset:0; background:
+      radial-gradient(95% 60% at 82% 4%, #FBF7EB 0%, rgba(251,247,235,0) 62%),
+      radial-gradient(85% 55% at 8% 100%, #EEE7D3 0%, rgba(238,231,211,0) 62%), #F4F0E3; }
+  .grain{ position:absolute; inset:0; z-index:30; background:url("../assets/textures/grain.png") repeat; background-size:240px 240px; opacity:.42; mix-blend-mode:multiply; pointer-events:none; }
+  .deep{ background:#103F37; color:#FFFDF7; }
+  .deep .bg{ display:none; }
+  .deep .grain{ opacity:.3; }
+  .inner{ position:absolute; inset:0; padding:64px 72px 70px; display:flex; flex-direction:column; z-index:5; }
+  .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; }
+  .brand{ display:flex; align-items:center; gap:16px; }
+  .brand svg{ width:54px; height:54px; }
+  .brand b{ font-family:SimSun,"Songti SC",serif; font-weight:900; font-size:40px; letter-spacing:5px; }
+  .brand small{ font-size:20px; letter-spacing:2px; opacity:.72; margin-left:6px; }
+  .deep .brand b{ color:#FFFDF7; }
+  .deep .brand svg{ color:#FFD378; }
+  .vol{ font-family:Georgia,serif; font-size:19px; letter-spacing:4px; opacity:.66; white-space:nowrap; }
+  .rule{ height:3px; background:#103F37; margin-bottom:34px; opacity:.85; }
+  .deep .rule{ background:#FFD378; opacity:.8; }
+  .kicker{ font-size:24px; font-weight:700; letter-spacing:7px; color:#B53820; margin-bottom:20px; }
+  .deep .kicker{ color:#FFD378; }
+  h1{ font-family:SimSun,"Songti SC",serif; font-weight:900; font-size:106px; line-height:1.16; letter-spacing:4px; color:#103F37; }
+  .deep h1{ color:#FFFDF7; }
+  h1 .gold{ color:#FFD378; }
+  h1 .red{ color:#B53820; }
+  h1 .lite{ background:linear-gradient(transparent 62%, #FFD378 62%, #FFD378 92%, transparent 92%); padding:0 8px; margin:0 -8px; }
+  .sub{ font-size:34px; line-height:1.65; color:#4a5f57; margin-top:26px; letter-spacing:1px; max-width:860px; }
+  .deep .sub{ color:#d3e6da; }
+  .fill{ flex:1; }
+  .photo{ position:relative; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(15,45,38,.25); }
+  .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .ai{ position:absolute; right:22px; bottom:22px; background:rgba(255,253,247,.95); color:#103F37; font-size:20px; font-weight:700; letter-spacing:1px; padding:10px 22px; border-radius:50px; border:2px solid rgba(16,63,55,.45); }
+  .ai i{ font-style:normal; font-family:Georgia,serif; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:#103F37; color:#FFD378; font-size:16px; margin-right:8px; }
+  .foot{ display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:30px; border-top:2px dashed rgba(16,63,55,.28); padding-top:22px; font-size:21px; letter-spacing:1.5px; color:#4a5f57; }
+  .deep .foot{ color:#cfe3d7; border-color:rgba(255,211,120,.36); }
+  .foot b{ font-family:SimSun,serif; font-weight:900; color:#B53820; letter-spacing:2px; }
+  .deep .foot b{ color:#FFD378; }
+  .pagenum{ position:absolute; right:72px; bottom:36px; font-family:Georgia,serif; font-size:18px; letter-spacing:2px; color:#8a9a91; z-index:9; }
+  .deep .pagenum{ color:#9fbab0; }
+  /* big number styles */
+  .bignum{ font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:260px; line-height:.9; color:#B53820; letter-spacing:-6px; }
+  .deep .bignum{ color:#FFD378; }
+  .bignum small{ font-family:SimSun,serif; font-size:64px; letter-spacing:0; margin-left:8px; }
+  /* list card */
+  .rows{ display:flex; flex-direction:column; gap:20px; margin-top:20px; }
+  .row{ background:rgba(255,253,247,.92); border:2px solid rgba(16,63,55,.16); border-radius:22px; padding:26px 30px; display:flex; align-items:center; gap:26px; box-shadow:0 10px 30px rgba(19,46,40,.08); }
+  .row .ico{ flex:none; width:84px; height:84px; border-radius:50%; background:#103F37; color:#FFD378; display:grid; place-items:center; font-family:SimSun,serif; font-weight:900; font-size:38px; }
+  .row .tx b{ display:block; font-family:SimSun,serif; font-weight:900; font-size:42px; color:#103F37; letter-spacing:2px; margin-bottom:4px; }
+  .row .tx span{ font-size:27px; line-height:1.55; color:#4a5f57; letter-spacing:.5px; }
+  .row .pr{ margin-left:auto; flex:none; font-family:Georgia,serif; font-weight:700; font-size:52px; color:#B53820; }
+  .row .pr small{ font-family:SimSun,serif; font-size:24px; margin-left:4px; }
+  /* quote */
+  .quote{ font-family:STKaiti,KaiTi,SimSun,serif; font-size:64px; line-height:1.6; color:#103F37; letter-spacing:2px; }
+  .deep .quote{ color:#FFFDF7; }
+  .bigword{ font-family:SimSun,serif; font-weight:900; font-size:190px; line-height:1.1; letter-spacing:10px; color:#103F37; }
+  .deep .bigword{ color:#FFD378; }
+  /* mini dish strip */
+  .strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+  .strip .sp{ position:relative; border-radius:18px; overflow:hidden; height:330px; box-shadow:0 14px 34px rgba(15,45,38,.2); }
+  .strip .sp img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .strip .sp .ai{ right:12px; bottom:12px; font-size:15px; padding:6px 14px; }
+  .strip .sp .ai i{ width:22px; height:22px; font-size:12px; margin-right:4px; }
+  /* centered poster style */
+  .center{ text-align:center; align-items:center; }
+  .center h1{ font-size:128px; }
+  .center .sub{ margin-left:auto; margin-right:0; }
+  .seal{ display:inline-grid; place-items:center; width:128px; height:128px; border-radius:14px; background:#B53820; color:#FFFDF7; font-family:SimSun,serif; font-weight:900; font-size:44px; line-height:1.12; letter-spacing:2px; transform:rotate(-5deg); box-shadow:inset 0 0 0 5px rgba(255,253,247,.65); }
+</style>
+</head>
+<body>
+<div class="card {{CARD_CLASS}}" id="card">
+  <div class="bg"></div>
+  <div class="inner">
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20c-2 12-18 12-20 0ZM9 22h6M6 9c5-3-3-3 2-7m4 7c4-3-2-4 2-7m3 7 5-4m-7 6 7-3"/></svg>
+        <b>陶仙居</b><small>武汉 · 鱼籽炸酱面</small>
+      </div>
+      <span class="vol">{{VOL}}</span>
+    </header>
+    <div class="rule"></div>
+    {{BODY}}
+    <div class="fill"></div>
+    <footer class="foot"><span>{{FOOT_LEFT}}</span><b>{{FOOT_RIGHT}}</b></footer>
+  </div>
+  <div class="pagenum">{{PAGENUM}}</div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

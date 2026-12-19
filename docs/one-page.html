@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陶仙居 · 门面工坊｜SAIG #20 一页说明</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edf0e8; color: #16322b; font: 12.6px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { max-width: 840px; margin: 16px auto; padding: 28px 32px; background: #fffdf7; }
+  header { background: #103f37; color: #fffdf7; border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  header small { display: block; color: #ffd378; letter-spacing: .06em; font-size: 10.5px; margin-bottom: 4px; }
+  h1 { margin: 0; font: 800 23px/1.25 SimSun,serif; letter-spacing: .06em; }
+  header p { margin: 5px 0 0; color: #d7e7dd; font-size: 12px; max-width: 39em; }
+  .tag { flex: none; text-align: right; font-size: 10.5px; color: #d7e7dd; line-height: 1.8; }
+  .tag b { display: block; color: #ffd378; font-size: 14px; }
+  h2 { font-size: 13.8px; margin: 12px 0 5px; color: #12624e; display: flex; align-items: center; gap: 6px; }
+  h2::before { content: ""; width: 4px; height: 13px; background: #b53820; border-radius: 2px; display: inline-block; }
+  p { margin: 4px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.4px; }
+  td, th { text-align: left; padding: 4px 5px; border-bottom: 1px solid #dfe5da; vertical-align: top; }
+  th { color: #5d7068; font-weight: 700; font-size: 10.5px; }
+  td.sc { text-align: right; white-space: nowrap; font-weight: 800; color: #12624e; }
+  .lead { font-weight: 700; }
+  ul, ol { margin: 4px 0; padding-left: 1.25em; }
+  li { margin: 2.5px 0; }
+  .demo td:first-child { white-space: nowrap; color: #a33421; font-weight: 700; width: 68px; }
+  .note { background: #f6f4ea; border-radius: 9px; padding: 7px 10px; font-size: 11px; color: #4d6259; line-height: 1.7; margin-top: 5px; }
+  .rul { border-left: 3px solid #b53820; background: #fff5ec; border-radius: 0 8px 8px 0; padding: 7px 10px; font-size: 11.2px; line-height: 1.72; }
+  .files { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .files td { padding: 4px 4px; border-bottom: 1px solid #e6e9df; vertical-align: top; }
+  .files td:first-child { font-weight: 700; white-space: nowrap; color: #12624e; }
+  footer { border-top: 2px solid #103f37; margin-top: 11px; padding-top: 5px; font-size: 10px; color: #5d7068; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  code { font-family: Consolas,monospace; background: #f1f4ec; border-radius: 4px; padding: 0 3px; }
+  a { color: #155a4a; }
+  @media print { main { margin: 0; padding: 0; max-width: none; } body { font-size: 11.6px; background: #fff; } h2 { margin-top: 9px; } }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } main { padding: 14px; } header { flex-direction: column; } .tag { text-align: left; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <small>SAIG · #20　鱼籽炸酱面门店海报和图文　/　T03 小店与本地生活　·　C 级 40 分</small>
+      <h1>陶仙居 · 门面工坊</h1>
+      <p>把一碗面，好好说给人听：2 张 A2 门店海报 + 1 张新菜单图 + 6 篇小红书图文（每篇 3 张图）。同一套「陶仙居」视觉，从门面到手机屏，价格、口吻、AI 标识全一致。</p>
+    </div>
+    <div class="tag"><b>陶仙居</b>武汉 · 鱼籽炸酱面<br>2026 · 冬 · 门面工坊</div>
+  </header>
+
+  <div class="cols">
+    <section>
+      <h2>交付清单（可直接打开 / 下载）</h2>
+      <table class="files">
+        <tr><td>海报 01「过早」</td><td>A2 竖版，成品 420×594mm，含 3mm 出血 426×600mm；<code>docs/print/poster-01-A2-bleed.pdf</code>、<code>poster-01-preview.png</code>、源稿 <code>src/poster-01.html</code>。</td></tr>
+        <tr><td>海报 02「街坊吃法」</td><td>A2 竖版，同上尺寸；<code>poster-02-A2-bleed.pdf</code>、<code>poster-02-preview.png</code>、源稿 <code>src/poster-02.html</code>。</td></tr>
+        <tr><td>新菜单图</td><td>A3 竖版，成品 297×420mm，含 3mm 出血 303×426mm；<code>menu-A3-bleed.pdf</code>、<code>menu-preview.png</code>、源稿 <code>src/menu.html</code>。</td></tr>
+        <tr><td>小红书图文 ×6</td><td>每篇 3 张 1080×1440 PNG（封面 + 内容图 + 收尾图），共 18 张，位于 <code>docs/xhs/&lt;篇名&gt;/</code>；文案 <code>docs/xhs/copy.md</code> / <code>copy.json</code>。</td></tr>
+        <tr><td>展示页</td><td><code>docs/index.html</code>：可放大预览全部作品、复制标题 / 正文 / 话题、下载印刷 PDF、看验收对照与素材边界。</td></tr>
+      </table>
+      <h2>6 篇小红书图文 · 选题</h2>
+      <ol>
+        <li><b>武汉过早｜一碗鱼籽炸酱面，认真吃完</b> —— 初见：一碗面 + 三样搭子 + 价目</li>
+        <li><b>一碗 18 元的鱼籽炸酱面，讲究在哪？</b> —— 面 / 酱 / 拌三个小细节</li>
+        <li><b>陶仙居点单攻略｜第一次来，照这个点</b> —— 20 / 24 / 30 元三套组合</li>
+        <li><b>一碗面的三个搭子：卤蛋、拍黄瓜、豆浆</b> —— 咸香 / 清脆 / 温润</li>
+        <li><b>武汉的早晨，藏在一碗热面里</b> —— 早安情绪与「好好吃饭，慢慢过早」</li>
+        <li><b>街坊问答｜关于陶仙居这四样，常被问到的 5 个问题</b> —— 点单、价格、图片说明</li>
+      </ol>
+    </section>
+    <section>
+      <h2>统一价格（与 #17 当前菜单一致）</h2>
+      <p><b>鱼籽炸酱面 18 元</b>（鱼籽酱拌碱面，咸鲜颗粒香）· <b>卤蛋 2 元</b>（酱香入味，一枚对切）· <b>拍黄瓜 6 元</b>（蒜香醋拌，清脆爽口）· <b>豆浆 4 元</b>（温热一杯，淡淡豆香）。四样全点 = 18 + 2 + 6 + 4 = <b>30 元</b>。全部印刷品与图文的价格经脚本核对一致；页面与印刷品均注明「演示菜单，以门店当日标示为准」。</p>
+      <h2>印刷规格</h2>
+      <ul>
+        <li>海报成品 A2 竖版 420×594mm，四边各 3mm 出血 → 426×600mm；菜单成品 A3 297×420mm → 出血后 303×426mm；均含角部裁切线。</li>
+        <li>PDF 单页，页面尺寸已核对（426.1×600mm / 303.0×426.1mm）；中文字体为系统自带字体子集嵌入。</li>
+        <li>屏幕稿为 RGB；正式上机前请印厂按设备做 CMYK 转换、色彩管理与打样。文字与图片已留安全边距。</li>
+        <li>可编辑源稿：<code>docs/print/src/*.html</code> 正文文字、颜色变量与图片均可改；改动后按 <code>src/README.md</code> 重新导出。</li>
+      </ul>
+      <h2>小红书发布规格</h2>
+      <ul>
+        <li>每篇 3 张 1080×1440（3:4）：01 封面、02 内容图、03 收尾图/价目；可直接按顺序上传。</li>
+        <li>标题、正文、话题在展示页可一键复制，也见 <code>copy.md</code>。正文均声明「图片为 AI 生成示意，非门店实拍；价格为演示菜单，以门店当日标示为准」。</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h2>验收标准 · 对照</h2>
+      <table>
+        <thead><tr><th>验收项（合计 100）</th><th style="text-align:right">分值</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lead">海报和菜单能直接印</span>：2 张 A2 竖版海报 + 1 张菜单图，均为含 3mm 出血与裁切线的单页 PDF，页面尺寸核对；每张附预览 PNG 与可编辑 HTML 源稿；PDF 内文字、图片齐全。</td><td class="sc">35</td></tr>
+          <tr><td><span class="lead">图文能直接发</span>：6 篇完整小红书图文，每篇 3 张 1080×1440 PNG（封面 + 内容 + 收尾）与可复制的标题 / 正文 / 话题；价格与菜单一致，无极限词，风格统一。</td><td class="sc">30</td></tr>
+          <tr><td><span class="lead">AI 标识齐全</span>：所有菜品图来自 #17 AI 生成九宫格裁切（<code>assets/source/menu.webp</code>）；2 张海报、菜单、18 张小红书图每张含图成品均带可见「AI生成示意 · 非门店实拍」标识；说明与文案同步声明。</td><td class="sc">20</td></tr>
+          <tr><td><span class="lead">说明完整</span>：本页 + 展示页说明 + README + DEMO_SCRIPT.md（5 分钟）+ 印刷规格 / 素材来源 / 字体与颜色说明。</td><td class="sc">15</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>红线与素材边界</h2>
+      <div class="rul">
+        <b>不写极限词与功效：</b>不使用「最正宗」「第一」「顶级」等极限词，不写功效类说法。<br>
+        <b>不用明星肖像和他人作品：</b>全部菜品图来自 #17 既有的 AI 生成菜品九宫格（已复制入本仓库），无网图、无明星、无他人作品；图案、纹理、版式均为自绘 SVG / CSS。<br>
+        <b>AI 标识齐全：</b>每张含 AI 菜品图的成品图都有显著「AI生成示意 · 非门店实拍」标识；文案与说明写明图片来源。<br>
+        <b>不虚构：</b>不编造门店历史、地址、销量、认证、评价；价格统一采用 #17 当前演示菜单并标注演示口径；印刷文件注明「以门店当日标示为准」。
+      </div>
+      <div class="note">说明：这是一份视觉创意题交付，未声称完成真实印刷厂打样、未声称已在小红书实际发布；所有图片与价格均为演示内容，正式使用前请由店主核准。右上角无作者/选手个人隐私信息。</div>
+    </section>
+  </div>
+
+  <h2>5 分钟现场演示路线（DEMO_SCRIPT.md 同）</h2>
+  <table class="demo">
+    <tr><td>0:00–1:00</td><td>打开展示页，看海报 01「过早」：深绿底 + 暖金太阳 + 大字；指出 A2、3mm 出血、裁切线、四样价目与 AI 标识；点击「下载印刷 PDF」。</td></tr>
+    <tr><td>1:00–2:00</td><td>看海报 02「街坊吃法」：米纸底报刊风、卡片菜品图、先拌/再搭/慢慢喝三步；点开放大看 AI 标识与文字；下载 PDF。</td></tr>
+    <tr><td>2:00–3:00</td><td>看新菜单图：A3，四样价格与 #17 一致，四样合计 30 元；打开源稿 HTML 说明文字、颜色、图片可改。</td></tr>
+    <tr><td>3:00–4:00</td><td>看小红书 6 篇：点开任意一篇的 3 张图（1080×1440），点「复制标题」「复制正文」并粘贴演示；指出每张图都有 AI 标识、文案无极限词。</td></tr>
+    <tr><td>4:00–5:00</td><td>看印刷规格表与「素材来源与边界」；打开本页说明，回答价格与 AI 标识问题；展示可编辑源稿与复制/下载动作；结束。</td></tr>
+  </table>
+
+  <footer>
+    <span>陶仙居 · 门面工坊　|　SAIG #20　·　T03 小店与本地生活　·　C 级 40 分</span>
+    <span>可运行展示页 + A2 海报×2 + 新菜单 + 6 篇图文 + 一页说明　|　选手编号：________　提交时间：________</span>
+  </footer>
+</main>
+</body>
+</html>
